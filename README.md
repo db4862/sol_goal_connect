@@ -101,7 +101,6 @@ response.set_cookie(
 
 #### Requirements
 
-- Fedora 42 (or compatible Linux)
 - Python 3.13
 - uv (package manager)
 
@@ -360,7 +359,6 @@ response.set_cookie(
 
 #### 必要条件
 
-- Fedora 42 (または互換Linux)
 - Python 3.13
 - uv (パッケージマネージャ)
 
