@@ -109,7 +109,7 @@ response.set_cookie(
 
 ```bash
 # 1. Clone repository
-git clone <repository-url>
+git clone https://github.com/db4862/sol_goal_connect.git
 cd sol_goal_connect
 
 # 2. Install dependencies
@@ -368,7 +368,7 @@ response.set_cookie(
 
 ```bash
 # 1. リポジトリのクローン
-git clone <repository-url>
+git clone https://github.com/db4862/sol_goal_connect.git
 cd sol_goal_connect
 
 # 2. 依存関係のインストール
