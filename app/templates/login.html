@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}ログイン - Goalconnect VPP{% endblock %}
+
+{% block content %}
+<article class="auth-card">
+    <header class="brand-header">
+        <div class="brand-logo">⚡ Goalconnect</div>
+        <p class="brand-tagline">仮想発電所エネルギー管理システム</p>
+    </header>
+    
+    {% if error %}
+    <div class="error-message">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    {% if request.query_params.get('registered') %}
+    <div class="success-message">
+        アカウントが作成されました。ログインしてください。
+    </div>
+    {% endif %}
+    
+    <form action="/auth/login" method="post">
+        <!-- CSRF Protection Token -->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        
+        <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="user@goalconnect.energy"
+                autocomplete="email"
+                required
+            >
+        </div>
+        
+        <div class="form-group">
+            <label for="password">パスワード</label>
+            <input 
+                type="password" 
+                id="password" 
+                name="password"
+                autocomplete="current-password"
+                required
+            >
+        </div>
+        
+        <button type="submit" class="submit-btn">
+            ログイン
+        </button>
+    </form>
+    
+    <footer class="auth-footer">
+        <p>アカウントをお持ちでない方</p>
+        <a href="/auth/register">新規登録はこちら</a>
+    </footer>
+    
+    <div class="security-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z" clip-rule="evenodd"/>
+        </svg>
+        安全な暗号化通信 (Argon2id + JWT)
+    </div>
+</article>
+{% endblock %}

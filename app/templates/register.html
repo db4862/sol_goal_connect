@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}新規登録 - Goalconnect VPP{% endblock %}
+
+{% block content %}
+<article class="auth-card">
+    <header class="brand-header">
+        <div class="brand-logo">⚡ Goalconnect</div>
+        <p class="brand-tagline">新規アカウント作成</p>
+    </header>
+    
+    {% if error %}
+    <div class="error-message">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    <form action="/auth/register" method="post">
+        <!-- CSRF Protection Token -->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        
+        <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="user@goalconnect.energy"
+                autocomplete="email"
+                required
+            >
+        </div>
+        
+        <div class="form-group">
+            <label for="password">パスワード</label>
+            <input 
+                type="password" 
+                id="password" 
+                name="password"
+                placeholder="8文字以上"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+            <small style="color: #6b7280; font-size: 0.8rem;">
+                ※ 8文字以上で入力してください
+            </small>
+        </div>
+        
+        <div class="form-group">
+            <label for="password_confirm">パスワード（確認）</label>
+            <input 
+                type="password" 
+                id="password_confirm" 
+                name="password_confirm"
+                placeholder="パスワードを再入力"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+        </div>
+        
+        <button type="submit" class="submit-btn">
+            アカウント作成
+        </button>
+    </form>
+    
+    <footer class="auth-footer">
+        <p>既にアカウントをお持ちの方</p>
+        <a href="/auth/login">ログインはこちら</a>
+    </footer>
+    
+    <div class="security-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 00.374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 00-.722-.516 11.209 11.209 0 01-7.877-3.08z" clip-rule="evenodd"/>
+        </svg>
+        パスワードはArgon2idで暗号化されます
+    </div>
+</article>
+{% endblock %}
+
